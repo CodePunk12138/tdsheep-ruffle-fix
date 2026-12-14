@@ -1,0 +1,2 @@
+﻿c94d844b0d2718f0a3914a91c980110d524a78e3c0ba2301ea69968b65fbd4bc  ruffle_extension.zip
+f27f696fb32631d1dff81a14dba967cfef544df4cadab47a2c54aa6e6c144ce9  ruffle_patched.crx

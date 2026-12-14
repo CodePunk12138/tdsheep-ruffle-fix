@@ -124,14 +124,22 @@ web/packages/selfhosted/dist/                      自托管版本（ruffle.js +
 
 ## 安装
 
-本仓库只提供补丁与构建脚本，不附带编译产物。自行构建后：
+`dist/` 下附带了基于本补丁编译好的版本，也可自行构建：
+
+| 文件 | 说明 |
+|---|---|
+| `ruffle_extension.zip` | Chromium 扩展包，解压后「加载解压缩的扩展」 |
+| `ruffle_patched.crx` | 已签名的 CRX，用于支持侧载的浏览器（如 Kiwi、Mises） |
+
+安装步骤：
 
 1. 取 `web/packages/extension/dist/ruffle_extension.zip` 并解压
 2. 打开 `edge://extensions` 或 `chrome://extensions`
 3. 开启开发者模式 → 加载解压缩的扩展 → 选择解压目录
 4. **禁用商店版 Ruffle**（同时启用会冲突）
 
-如果需要 CRX 供移动端侧载，可自行用密钥打包；注意扩展 ID 取决于密钥，换密钥相当于重装。
+> CRX 使用项目维护者自签名的密钥，并非商店签名，首次安装会提示来源未知。
+> 签名私钥不随仓库分发；换密钥重新打包会让扩展 ID 变化，等同于重装。
 
 ## 已知限制
 
