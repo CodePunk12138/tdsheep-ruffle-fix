@@ -1,0 +1,43 @@
+﻿diff --git a/core/src/avm2/amf.rs b/core/src/avm2/amf.rs
+index 19748207..1e83c69d 100644
+--- a/core/src/avm2/amf.rs
++++ b/core/src/avm2/amf.rs
+@@ -102,14 +102,30 @@ pub fn serialize_value<'gc>(
+                         },
+                     }
+                 } else {
+-                    // TODO: is this right?
+-                    AmfValue::ECMAArray {
+-                        id,
+-                        data: ECMAArrayObjectValue {
+-                            dense: vec![],
+-                            elements: values,
+-                            length: len,
+-                        },
++                    // AMF0 has no way to express a dense array: an ECMA array is
++                    // written as key/value pairs with stringified indices, which
++                    // many Flash Remoting servers decode as a dictionary
++                    // ({"0": ..., "1": ...}) instead of a list. Emit a strict
++                    // array whenever every element is a plain index so servers
++                    // see a real list.
++                    let all_indexed = values
++                        .iter()
++                        .enumerate()
++                        .all(|(i, elem)| elem.name == i.to_string());
++                    if all_indexed {
++                        AmfValue::StrictArray {
++                            id: ObjectId::INVALID,
++                            values: values.into_iter().map(|elem| elem.value).collect(),
++                        }
++                    } else {
++                        AmfValue::ECMAArray {
++                            id,
++                            data: ECMAArrayObjectValue {
++                                dense: vec![],
++                                elements: values,
++                                length: len,
++                            },
++                        }
+                     }
+                 }
+             } else if let Some(vec) = o.as_vector_storage() {

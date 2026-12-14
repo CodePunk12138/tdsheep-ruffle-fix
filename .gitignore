@@ -1,0 +1,6 @@
+﻿# 构建产物之外的临时文件
+ruffle-src/
+node_modules/
+*.pem
+*.log
+__pycache__/
